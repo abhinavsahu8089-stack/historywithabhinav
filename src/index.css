@@ -1,0 +1,243 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-serif: "Tiro Devanagari Hindi", Georgia, serif;
+  --color-navybase: #080D1A;
+  --color-navycard: #11192E;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* 5-Color Semantic Highlighting */
+.hl-date,
+.hl-ruler,
+.hl-arch,
+.hl-war,
+.hl-upsc {
+  padding: 0.1rem 0.42rem;
+  border-radius: 0.38rem;
+  font-weight: 700;
+  transition: all 0.2s ease;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+html.dark .hl-date  { background-color: rgba(250, 204, 21, 0.20); color: #FDE047; border: 1.5px solid #EAB308; }
+html.dark .hl-ruler { background-color: rgba(56, 189, 248, 0.20); color: #7DD3FC; border: 1.5px solid #0284C7; }
+html.dark .hl-arch  { background-color: rgba(52, 211, 153, 0.20); color: #6EE7B7; border: 1.5px solid #10B981; }
+html.dark .hl-war   { background-color: rgba(251, 113, 133, 0.22); color: #FDA4AF; border: 1.5px solid #F43F5E; }
+html.dark .hl-upsc  { background-color: rgba(192, 132, 252, 0.22); color: #E9D5FF; border: 1.5px solid #A855F7; }
+
+html:not(.dark) .hl-date  { background-color: #FEF08A; color: #713F12; border: 1.5px solid #CA8A04; }
+html:not(.dark) .hl-ruler { background-color: #BAE6FD; color: #0C4A6E; border: 1.5px solid #0284C7; }
+html:not(.dark) .hl-arch  { background-color: #A7F3D0; color: #064E3B; border: 1.5px solid #059669; }
+html:not(.dark) .hl-war   { background-color: #FECDD3; color: #881337; border: 1.5px solid #E11D48; }
+html:not(.dark) .hl-upsc  { background-color: #E9D5FF; color: #581C87; border: 1.5px solid #9333EA; }
+
+/* Highlight Filter Isolation */
+body.hl-isolate-date .hl-ruler, body.hl-isolate-date .hl-arch, body.hl-isolate-date .hl-war, body.hl-isolate-date .hl-upsc,
+body.hl-isolate-ruler .hl-date, body.hl-isolate-ruler .hl-arch, body.hl-isolate-ruler .hl-war, body.hl-isolate-ruler .hl-upsc,
+body.hl-isolate-arch .hl-date, body.hl-isolate-arch .hl-ruler, body.hl-isolate-arch .hl-war, body.hl-isolate-arch .hl-upsc,
+body.hl-isolate-war .hl-date, body.hl-isolate-war .hl-ruler, body.hl-isolate-war .hl-arch, body.hl-isolate-war .hl-upsc,
+body.hl-isolate-upsc .hl-date, body.hl-isolate-upsc .hl-ruler, body.hl-isolate-upsc .hl-arch, body.hl-isolate-upsc .hl-war {
+  background: transparent !important;
+  color: inherit !important;
+  border: none !important;
+  padding: 0 !important;
+  font-weight: 400 !important;
+}
+
+/* Cloze Test Mode */
+.cloze-active .hl-date,
+.cloze-active .hl-ruler,
+.cloze-active .hl-arch,
+.cloze-active .hl-war,
+.cloze-active .hl-upsc {
+  position: relative;
+  color: transparent !important;
+  background-color: rgba(245, 158, 11, 0.16) !important;
+  border: 1.5px dashed #F59E0B !important;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Prevent smart-link inside cloze-hidden span from leaking answer */
+.cloze-active span[class^="hl-"]:not(.cloze-revealed) .smart-link {
+  color: transparent !important;
+  background: transparent !important;
+  border-color: transparent !important;
+  pointer-events: none;
+}
+
+.cloze-active .hl-date::after,
+.cloze-active .hl-ruler::after,
+.cloze-active .hl-arch::after,
+.cloze-active .hl-war::after,
+.cloze-active .hl-upsc::after {
+  content: "???";
+  position: absolute;
+  inset: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #D97706;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+html.dark .cloze-active .hl-date::after,
+html.dark .cloze-active .hl-ruler::after,
+html.dark .cloze-active .hl-arch::after,
+html.dark .cloze-active .hl-war::after,
+html.dark .cloze-active .hl-upsc::after {
+  color: #FBBF24;
+}
+
+.cloze-active .cloze-revealed {
+  color: inherit !important;
+  border-style: solid !important;
+  user-select: auto !important;
+}
+html.dark .cloze-active .cloze-revealed.hl-date  { color: #FDE047 !important; }
+html.dark .cloze-active .cloze-revealed.hl-ruler { color: #7DD3FC !important; }
+html.dark .cloze-active .cloze-revealed.hl-arch  { color: #6EE7B7 !important; }
+html.dark .cloze-active .cloze-revealed.hl-war   { color: #FDA4AF !important; }
+html.dark .cloze-active .cloze-revealed.hl-upsc  { color: #E9D5FF !important; }
+html:not(.dark) .cloze-active .cloze-revealed.hl-date  { color: #713F12 !important; }
+html:not(.dark) .cloze-active .cloze-revealed.hl-ruler { color: #0C4A6E !important; }
+html:not(.dark) .cloze-active .cloze-revealed.hl-arch  { color: #064E3B !important; }
+html:not(.dark) .cloze-active .cloze-revealed.hl-war   { color: #881337 !important; }
+html:not(.dark) .cloze-active .cloze-revealed.hl-upsc  { color: #581C87 !important; }
+.cloze-active .cloze-revealed::after { display: none !important; }
+
+/* Active Recall Blur */
+.recall-active .recall-blur {
+  filter: blur(6.5px);
+  user-select: none;
+  cursor: pointer;
+}
+.recall-active .recall-revealed .recall-blur {
+  filter: blur(0px);
+  user-select: auto;
+}
+
+/* RPG Card Metallic Shimmer */
+.rpg-mythic {
+  background: linear-gradient(145deg, #1e130c 0%, #2d1b0e 45%, #120c18 100%);
+  border: 2px solid #F59E0B;
+  box-shadow: 0 0 25px rgba(245, 158, 11, 0.25);
+}
+.rpg-legendary {
+  background: linear-gradient(145deg, #161029 0%, #231642 50%, #0f172a 100%);
+  border: 2px solid #A855F7;
+  box-shadow: 0 0 22px rgba(168, 85, 247, 0.22);
+}
+.rpg-epic {
+  background: linear-gradient(145deg, #0b1e2d 0%, #102a42 50%, #0c1424 100%);
+  border: 2px solid #38BDF8;
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.2);
+}
+
+@keyframes popReveal {
+  from { opacity: 0; transform: translateY(6px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.animate-pop {
+  animation: popReveal 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes pulsePin {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.18); opacity: 1; }
+}
+.hotspot-pulse {
+  animation: pulsePin 1.8s infinite;
+  transform-origin: center;
+}
+
+/* Smart Hyperlink Inline Styling */
+.smart-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.05rem 0.42rem;
+  margin: 0 0.08rem;
+  border-radius: 0.42rem;
+  font-weight: 800;
+  cursor: pointer;
+  border: 1px dashed rgba(251, 191, 36, 0.75);
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(99, 102, 241, 0.16));
+  color: #FCD34D;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  text-decoration: none;
+}
+html:not(.dark) .smart-link {
+  background: linear-gradient(135deg, #FEF3C7, #E0E7FF);
+  color: #92400E;
+  border-color: #D97706;
+}
+.smart-link:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.4);
+  border-style: solid;
+}
+
+/* When a smart-link sits inside a colored highlight chip, avoid double-nested boxes */
+html :is(.hl-date, .hl-ruler, .hl-arch, .hl-war, .hl-upsc) .smart-link {
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  color: inherit;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+html :is(.hl-date, .hl-ruler, .hl-arch, .hl-war, .hl-upsc) .smart-link:hover {
+  box-shadow: none;
+  text-decoration: underline solid;
+}
+
+.campaign-route {
+  stroke-dasharray: 8 6;
+  animation: dashMove 16s linear infinite;
+}
+@keyframes dashMove {
+  to { stroke-dashoffset: -240; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pop,
+  .hotspot-pulse,
+  .campaign-route {
+    animation: none !important;
+  }
+}
+
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  #print-booklet-area,
+  #print-booklet-area * {
+    visibility: visible !important;
+  }
+  #print-booklet-area {
+    position: fixed !important;
+    inset: 0 !important;
+    overflow: visible !important;
+    width: 100% !important;
+    height: auto !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    padding: 24px !important;
+    z-index: 99999 !important;
+  }
+}

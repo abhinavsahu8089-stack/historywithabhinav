@@ -1,0 +1,6 @@
+{
+  "name": "इतिहास-मंथन ULTRA PRO",
+  "description": "स्मार्ट हाइपरलिंक विकि, शासक RPG एरिना, विज़ुअल डिकोडर और मास्टरी प्रोग्रेस के साथ SSC, UPPSC व UPSC इतिहास रिवीज़न इंजन।",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
