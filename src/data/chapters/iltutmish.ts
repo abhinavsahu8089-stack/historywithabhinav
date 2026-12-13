@@ -2,6 +2,7 @@ import type { Topic } from '../../types';
 
 export const ILTUTMISH_TOPIC: Topic = {
   id: 'iltutmish',
+  dynastyId: 'slave',
   periodLabel: 'मध्यकालीन भारत',
   title: 'शम्सुद्दीन इल्तुतमिश (1211–1236 ई.)',
   subtitle: 'दिल्ली सल्तनत का वास्तविक संस्थापक',

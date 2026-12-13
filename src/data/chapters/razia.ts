@@ -2,6 +2,7 @@ import type { Topic } from '../../types';
 
 export const RAZIA_TOPIC: Topic = {
   id: 'razia',
+  dynastyId: 'slave',
   periodLabel: 'मध्यकालीन भारत',
   title: 'रजिया सुल्तान (1236–1240 ई.)',
   subtitle: 'मध्यकालीन भारत की प्रथम महिला मुस्लिम शासिका, जिन्होंने जनता के समर्थन से सिंहासन प्राप्त किया और पर्दा प्रथा त्याग कर शासन किया।',

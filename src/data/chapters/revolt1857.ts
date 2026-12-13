@@ -2,6 +2,7 @@ import type { Topic } from '../../types';
 
 export const REVOLT_1857_TOPIC: Topic = {
   id: 'revolt1857',
+  dynastyId: 'modern_1857',
   periodLabel: 'आधुनिक भारत',
   title: '1857 की महान क्रांति',
   subtitle: 'प्रथम स्वतंत्रता संग्राम का विस्फोट',
