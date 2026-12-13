@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { KINGS_RPG } from '../data/kingsRpg';
+import { getDynastyById } from '../data/dynasties';
 import type {
   AppState,
   ExamLevel,
@@ -53,6 +54,7 @@ interface TopicWorkspaceProps {
 }
 
 const TABS_LIST: { id: TabId; label: string }[] = [
+  { id: 'dynasty', label: '👑 वंश परिचय' },
   { id: 'story', label: '📜 कहानी' },
   { id: 'notes', label: '📝 स्मार्ट नोट्स' },
   { id: 'facts', label: '⚡ रैपिड फैक्ट्स' },
@@ -167,6 +169,7 @@ export const TopicWorkspace: React.FC<TopicWorkspaceProps> = ({
   const mastery = calculateChapterMastery(topic, state);
   const isMastered = state.masteredTopics.includes(topic.id);
   const prog = state.topicProgress[topic.id] ?? emptyTopicProgress();
+  const dynastyInfo = getDynastyById(topic.dynastyId);
 
   // Audio playback
   const [speechRate, setSpeechRate] = useState<number>(1.0);
@@ -536,6 +539,92 @@ export const TopicWorkspace: React.FC<TopicWorkspaceProps> = ({
         role="tabpanel"
         className="rounded-2xl p-4 sm:p-6 bg-white dark:bg-[#11192E] border border-slate-200 dark:border-slate-800 shadow-lg min-h-[380px] text-slate-900 dark:text-slate-100"
       >
+        {/* 0. DYNASTY OVERVIEW TAB */}
+        {activeTab === 'dynasty' && (
+          <div className="space-y-6">
+            {dynastyInfo ? (
+              <>
+                <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-amber-500/10 via-indigo-500/5 to-transparent border border-amber-500/35 space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-500/20 text-amber-800 dark:text-amber-300 border border-amber-500/40">
+                      👑 वंश परिचय (Dynasty Overview)
+                    </span>
+                    <span className="px-3 py-1 rounded-full text-xs font-bold bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-500/35">
+                      कुल शासक: {dynastyInfo.totalRulers} • {dynastyInfo.period}
+                    </span>
+                  </div>
+                  <h2 className="font-serif text-xl sm:text-2xl font-extrabold text-amber-700 dark:text-amber-300">
+                    {dynastyInfo.name}
+                  </h2>
+                  <p className="text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+                    {dynastyInfo.summary}
+                  </p>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2 text-xs">
+                    <div className="p-3 rounded-xl bg-white/80 dark:bg-[#080D1A]/70 border border-slate-200 dark:border-slate-700">
+                      <div className="text-slate-500 dark:text-slate-400 font-bold">संस्थापक</div>
+                      <div className="font-extrabold text-slate-900 dark:text-white mt-0.5">{dynastyInfo.founder}</div>
+                    </div>
+                    <div className="p-3 rounded-xl bg-white/80 dark:bg-[#080D1A]/70 border border-slate-200 dark:border-slate-700">
+                      <div className="text-slate-500 dark:text-slate-400 font-bold">अंतिम शासक</div>
+                      <div className="font-extrabold text-slate-900 dark:text-white mt-0.5">{dynastyInfo.lastRuler}</div>
+                    </div>
+                    <div className="p-3 rounded-xl bg-white/80 dark:bg-[#080D1A]/70 border border-slate-200 dark:border-slate-700">
+                      <div className="text-slate-500 dark:text-slate-400 font-bold">राजधानी</div>
+                      <div className="font-extrabold text-slate-900 dark:text-white mt-0.5">{dynastyInfo.capital}</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-2.5">
+                  <h3 className="font-serif text-lg font-bold text-slate-900 dark:text-amber-300">
+                    📌 वंश की प्रमुख परीक्षा-योग्य विशेषताएँ
+                  </h3>
+                  <ul className="space-y-2">
+                    {dynastyInfo.keyHighlights.map((h, i) => (
+                      <li key={i} className="p-3 rounded-xl bg-slate-50 dark:bg-[#080D1A]/70 border border-slate-200 dark:border-slate-800 text-sm text-slate-800 dark:text-slate-200 flex gap-2.5">
+                        <span className="font-black text-amber-600 dark:text-amber-400">{i + 1}.</span>
+                        <span>{h}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="space-y-3">
+                  <h3 className="font-serif text-lg font-bold text-slate-900 dark:text-amber-300">
+                    📜 सभी {dynastyInfo.totalRulers} शासकों का संपूर्ण कालक्रम
+                  </h3>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    {dynastyInfo.rulers.map((r) => (
+                      <div
+                        key={r.order}
+                        className={`p-3.5 rounded-xl border ${
+                          r.topicId === topic.id
+                            ? 'bg-amber-500/10 border-amber-500'
+                            : 'bg-slate-50 dark:bg-[#080D1A]/70 border-slate-200 dark:border-slate-800'
+                        }`}
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-extrabold text-sm text-slate-900 dark:text-white">
+                            {r.order}. {r.name}
+                          </span>
+                          <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-700 dark:text-indigo-300">
+                            {r.reign}
+                          </span>
+                        </div>
+                        <p className="text-xs text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">
+                          {r.note}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </>
+            ) : (
+              <p className="text-sm text-slate-500">इस अध्याय का वंश परिचय उपलब्ध नहीं है।</p>
+            )}
+          </div>
+        )}
+
         {/* 1. STORY TAB */}
         {activeTab === 'story' && (() => {
           const scenes = groupStoryIntoScenes(topic.story[activeLevel] ?? []);

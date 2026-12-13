@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { DYNASTIES } from '../data/dynasties';
 import { KINGS_RPG } from '../data/kingsRpg';
 import type { AppState, Topic } from '../types';
 import { calculateChapterMastery, TOTAL_WORKSPACE_TABS } from '../utils/mastery';
@@ -19,6 +20,10 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
   onOpenWiki,
 }) => {
   const [searchQuery, setSearchQuery] = useState('');
+  const [openFolders, setOpenFolders] = useState<Record<string, boolean>>({ slave: true, modern_1857: true, khilji: false });
+  const [openOverview, setOpenOverview] = useState<Record<string, boolean>>({});
+  const toggleFolder = (id: string) => setOpenFolders((p) => ({ ...p, [id]: !p[id] }));
+  const toggleOverview = (id: string) => setOpenOverview((p) => ({ ...p, [id]: !p[id] }));
 
   const normalizedQuery = searchQuery.trim().toLowerCase();
   const filteredTopics = normalizedQuery
@@ -169,75 +174,186 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
-            {filteredTopics.map((topic) => {
-              const mastery = calculateChapterMastery(topic, state);
+          <div className="space-y-5">
+            {DYNASTIES.map((dyn) => {
+              const dynTopics = filteredTopics.filter((t) => (t.dynastyId || 'other') === dyn.id);
+              if (normalizedQuery && dynTopics.length === 0 && !dyn.name.toLowerCase().includes(normalizedQuery)) {
+                return null;
+              }
+              const isOpen = normalizedQuery ? true : !!openFolders[dyn.id];
+              const isOverviewOpen = !!openOverview[dyn.id];
+
               return (
-                <button
-                  key={topic.id}
-                  type="button"
-                  onClick={() => onSelectTopic(topic.id)}
-                  data-testid={`chapter-card-${topic.id}`}
-                  className="group w-full text-left rounded-2xl p-5 sm:p-6 bg-white dark:bg-[#0D1526] border-2 border-amber-500/45 hover:border-amber-400 shadow-lg hover:shadow-amber-500/10 transition flex flex-col justify-between gap-4"
+                <div
+                  key={dyn.id}
+                  className="rounded-3xl bg-white dark:bg-[#0D1526] border-2 border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden"
                 >
-                  <div className="space-y-3">
-                    {/* Top Row matching reference screenshot */}
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="px-3 py-1 rounded-lg text-xs font-bold bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-500/35">
-                        {topic.periodLabel}
-                      </span>
-                      <span className="px-3 py-1 rounded-full text-xs font-bold bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/35">
-                        {TOTAL_WORKSPACE_TABS} टैब्स • 3 स्तर
-                      </span>
-                    </div>
-
-                    {/* Title & Subtitle */}
-                    <div>
-                      <h3 className="font-serif text-xl sm:text-2xl font-extrabold text-amber-600 dark:text-amber-400 group-hover:text-amber-500 dark:group-hover:text-amber-300 transition leading-snug">
-                        {topic.title}
-                      </h3>
-                      <p className="text-sm text-slate-700 dark:text-slate-200 mt-1.5 leading-relaxed">
-                        {topic.subtitle}
-                      </p>
-                    </div>
-
-                    {/* Mastery Progress Bar (Reference Screenshot Match) */}
-                    <div className="pt-1 space-y-1.5">
-                      <div className="flex items-center justify-between text-xs font-bold">
-                        <span className="text-slate-600 dark:text-slate-300">मास्टरी प्रगति</span>
-                        <span
-                          className="text-amber-600 dark:text-amber-400 font-extrabold tabular-nums"
-                          data-testid={`mastery-pct-${topic.id}`}
-                        >
-                          {mastery}%
-                        </span>
+                  {/* Dynasty Folder Header */}
+                  <div className="p-4 sm:p-5 bg-gradient-to-r from-amber-500/10 via-indigo-500/5 to-transparent flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <button
+                      type="button"
+                      onClick={() => toggleFolder(dyn.id)}
+                      className="text-left flex items-start sm:items-center gap-3 flex-1"
+                    >
+                      <span className="text-2xl shrink-0">{isOpen ? '📂' : '📁'}</span>
+                      <div>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <h3 className="font-serif text-lg sm:text-xl font-extrabold text-slate-900 dark:text-amber-300">
+                            {dyn.name}
+                          </h3>
+                          <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-500/30">
+                            {dyn.period}
+                          </span>
+                          <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/30">
+                            {dynTopics.length} अध्याय • कुल {dyn.totalRulers} शासक
+                          </span>
+                        </div>
+                        <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
+                          संस्थापक: <strong className="text-slate-800 dark:text-slate-200">{dyn.founder}</strong> • राजधानी: {dyn.capital}
+                        </p>
                       </div>
-                      <div
-                        className="w-full h-2.5 rounded-full bg-slate-200 dark:bg-slate-800/90 overflow-hidden"
-                        role="progressbar"
-                        aria-label={`${topic.title} मास्टरी प्रगति`}
-                        aria-valuenow={mastery}
-                        aria-valuemin={0}
-                        aria-valuemax={100}
+                    </button>
+
+                    <div className="flex items-center gap-2 shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => toggleOverview(dyn.id)}
+                        className={`px-3 py-1.5 rounded-xl text-xs font-extrabold border transition ${
+                          isOverviewOpen
+                            ? 'bg-amber-500 text-slate-950 border-amber-500'
+                            : 'bg-white dark:bg-[#11192E] text-amber-700 dark:text-amber-300 border-amber-500/40 hover:border-amber-400'
+                        }`}
                       >
-                        <div
-                          className="h-full rounded-full bg-gradient-to-r from-amber-500 via-yellow-400 to-emerald-400 transition-all duration-500"
-                          style={{ width: `${mastery}%` }}
-                        />
-                      </div>
+                        👑 वंश परिचय ({dyn.totalRulers} शासक)
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => toggleFolder(dyn.id)}
+                        className="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200"
+                      >
+                        {isOpen ? 'छुपाएँ ▲' : 'खोलें ▼'}
+                      </button>
                     </div>
                   </div>
 
-                  {/* Bottom Row */}
-                  <div className="pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2 text-xs font-bold">
-                    <span className="text-slate-700 dark:text-slate-300">
-                      🟢 SSC • 🟡 UPPSC • 🔴 UPSC
-                    </span>
-                    <span className="text-amber-600 dark:text-amber-400 font-extrabold group-hover:translate-x-0.5 transition-transform">
-                      अध्ययन शुरू करें →
-                    </span>
-                  </div>
-                </button>
+                  {/* Extra Dynasty Overview Drawer */}
+                  {isOverviewOpen && (
+                    <div className="p-4 sm:p-5 border-t border-amber-500/25 bg-amber-50/40 dark:bg-[#080D1A]/75 space-y-4">
+                      <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+                        {dyn.summary}
+                      </p>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                        {dyn.rulers.map((r) => (
+                          <div
+                            key={r.order}
+                            className="p-3 rounded-xl bg-white dark:bg-[#11192E] border border-slate-200 dark:border-slate-800 flex flex-col justify-between gap-1.5"
+                          >
+                            <div className="flex items-center justify-between gap-1">
+                              <span className="text-xs font-extrabold text-slate-900 dark:text-white">
+                                {r.order}. {r.name}
+                              </span>
+                              <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-700 dark:text-indigo-300">
+                                {r.reign}
+                              </span>
+                            </div>
+                            <p className="text-[11px] text-slate-600 dark:text-slate-400 leading-snug">
+                              {r.note}
+                            </p>
+                            {r.topicId && (
+                              <button
+                                type="button"
+                                onClick={() => onSelectTopic(r.topicId!)}
+                                className="text-left text-[11px] font-extrabold text-amber-600 dark:text-amber-400 hover:underline mt-0.5"
+                              >
+                                अध्याय खोलें →
+                              </button>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Folder Topics Grid */}
+                  {isOpen && (
+                    <div className="p-4 sm:p-5 border-t border-slate-200 dark:border-slate-800">
+                      {dynTopics.length === 0 ? (
+                        <div className="p-4 rounded-2xl bg-slate-50 dark:bg-[#080D1A]/60 border border-dashed border-slate-300 dark:border-slate-700 text-center text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+                          ⏳ इस वंश के अध्याय (जैसे जलालुद्दीन खिलजी, अलाउद्दीन खिलजी) जल्द जोड़े जाएंगे। ऊपर <strong>"👑 वंश परिचय"</strong> पर क्लिक कर संपूर्ण जानकारी देखें।
+                        </div>
+                      ) : (
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+                          {dynTopics.map((topic) => {
+                            const mastery = calculateChapterMastery(topic, state);
+                            return (
+                              <button
+                                key={topic.id}
+                                type="button"
+                                onClick={() => onSelectTopic(topic.id)}
+                                data-testid={`chapter-card-${topic.id}`}
+                                className="group w-full text-left rounded-2xl p-5 sm:p-6 bg-white dark:bg-[#0D1526] border-2 border-amber-500/45 hover:border-amber-400 shadow-lg hover:shadow-amber-500/10 transition flex flex-col justify-between gap-4"
+                              >
+                                <div className="space-y-3">
+                                  <div className="flex items-center justify-between gap-2">
+                                    <span className="px-3 py-1 rounded-lg text-xs font-bold bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-500/35">
+                                      {topic.periodLabel}
+                                    </span>
+                                    <span className="px-3 py-1 rounded-full text-xs font-bold bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/35">
+                                      {TOTAL_WORKSPACE_TABS}+1 टैब्स • 3 स्तर
+                                    </span>
+                                  </div>
+
+                                  <div>
+                                    <h3 className="font-serif text-xl sm:text-2xl font-extrabold text-amber-600 dark:text-amber-400 group-hover:text-amber-500 dark:group-hover:text-amber-300 transition leading-snug">
+                                      {topic.title}
+                                    </h3>
+                                    <p className="text-sm text-slate-700 dark:text-slate-200 mt-1.5 leading-relaxed">
+                                      {topic.subtitle}
+                                    </p>
+                                  </div>
+
+                                  <div className="pt-1 space-y-1.5">
+                                    <div className="flex items-center justify-between text-xs font-bold">
+                                      <span className="text-slate-600 dark:text-slate-300">मास्टरी प्रगति</span>
+                                      <span
+                                        className="text-amber-600 dark:text-amber-400 font-extrabold tabular-nums"
+                                        data-testid={`mastery-pct-${topic.id}`}
+                                      >
+                                        {mastery}%
+                                      </span>
+                                    </div>
+                                    <div
+                                      className="w-full h-2.5 rounded-full bg-slate-200 dark:bg-slate-800/90 overflow-hidden"
+                                      role="progressbar"
+                                      aria-label={`${topic.title} मास्टरी प्रगति`}
+                                      aria-valuenow={mastery}
+                                      aria-valuemin={0}
+                                      aria-valuemax={100}
+                                    >
+                                      <div
+                                        className="h-full rounded-full bg-gradient-to-r from-amber-500 via-yellow-400 to-emerald-400 transition-all duration-500"
+                                        style={{ width: `${mastery}%` }}
+                                      />
+                                    </div>
+                                  </div>
+                                </div>
+
+                                <div className="pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2 text-xs font-bold">
+                                  <span className="text-slate-700 dark:text-slate-300">
+                                    🟢 SSC • 🟡 UPPSC • 🔴 UPSC
+                                  </span>
+                                  <span className="text-amber-600 dark:text-amber-400 font-extrabold group-hover:translate-x-0.5 transition-transform">
+                                    अध्ययन शुरू करें →
+                                  </span>
+                                </div>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
               );
             })}
           </div>
