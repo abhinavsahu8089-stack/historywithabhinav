@@ -3,6 +3,7 @@ export type ExamLevel = 'level1' | 'level2' | 'advance';
 export type HighlightCategory = 'all' | 'date' | 'ruler' | 'arch' | 'war' | 'upsc';
 
 export type TabId =
+  | 'dynasty'
   | 'story'
   | 'notes'
   | 'facts'
@@ -224,6 +225,7 @@ export interface MainsPrompt {
 
 export interface Topic {
   id: string;
+  dynastyId?: string;
   periodLabel: string;
   title: string;
   subtitle: string;
@@ -303,4 +305,26 @@ export interface WikiEntry {
 export interface AutoLinkTerm {
   key: string;
   patterns: string[];
+}
+
+export interface DynastyRuler {
+  order: number;
+  name: string;
+  reign: string;
+  note: string;
+  topicId?: string;
+}
+
+export interface DynastyInfo {
+  id: string;
+  name: string;
+  period: string;
+  founder: string;
+  lastRuler: string;
+  totalRulers: number;
+  capital: string;
+  badgeColor: 'amber' | 'rose' | 'emerald' | 'indigo';
+  summary: string;
+  keyHighlights: string[];
+  rulers: DynastyRuler[];
 }
