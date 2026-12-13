@@ -297,7 +297,7 @@ export const HYPERLINK_DB: Record<string, WikiEntry> = {
     unescoBanner: {
       status: 'यूनेस्को विश्व विरासत सूची (UNESCO World Heritage List — 1993)',
       category: 'मूर्त सांस्कृतिक विरासत (Tangible Cultural Heritage)',
-      detail: 'कुतुब मीनार एवं इसके स्मारक समूह को वर्ष <strong>1993</strong> में यूनेस्को (UNESCO) की <strong>मूर्त सांस्कृतिक विरासत (Tangible Cultural Heritage List)</strong> में शामिल किया गया।',
+      detail: 'कुतुब मीनार एवं इसके स्मारक समूह को वर्ष <strong>1993</strong> में <span class="smart-link" data-wiki-id="unesco">🌐 यूनेस्को (UNESCO)</span> की <strong>मूर्त सांस्कृतिक विरासत (Tangible Cultural Heritage List)</strong> में शामिल किया गया। यूनेस्को का मुख्यालय <strong>पेरिस (फ्रांस)</strong> में है — देखें <span class="smart-link" data-wiki-id="intl_orgs">🏛️ अंतर्राष्ट्रीय संगठन व मुख्यालय</span>।',
     },
     constructionPhases: [
       {
@@ -750,6 +750,76 @@ export const HYPERLINK_DB: Record<string, WikiEntry> = {
     relatedLinks: ['chahalgani', 'iqta', 'tankajeetal', 'tabaqat', 'razia'],
     examTakeaways: ['ममलूक वंश ने 1206 से 1290 ई. तक शासन किया और इसके तीन प्रमुख राजकुल थे—कुत्बी, शम्सी और बलबनी।'],
   },
+  unesco: {
+    id: 'unesco',
+    category: 'Static GK • विश्व विरासत',
+    icon: '🌐',
+    title: 'यूनेस्को (UNESCO) विश्व विरासत सूची एवं भारत के प्रमुख स्थल',
+    subtitle: 'मुख्यालय (पेरिस), स्थापना (1945), मूर्त बनाम अमूर्त विरासत एवं SSC Static GK इंटरलिंकिंग',
+    tags: ['SSC Static GK', 'UNESCO', 'Art & Culture', 'UPPSC'],
+    meta: {
+      date: 'स्थापना: 16 नवंबर 1945 | विश्व विरासत कन्वेंशन: 1972',
+      place: 'मुख्यालय: पेरिस (फ्रांस) — सीन नदी के किनारे',
+      result: 'भारत में कुल 43+ UNESCO विश्व विरासत स्थल (सांस्कृतिक + प्राकृतिक + मिश्रित)।',
+    },
+    unescoBanner: {
+      status: 'UNESCO (United Nations Educational, Scientific and Cultural Organization)',
+      category: 'संयुक्त राष्ट्र की विशेष एजेंसी — शिक्षा, विज्ञान व संस्कृति',
+      detail: 'अन्य प्रमुख अंतर्राष्ट्रीय संगठनों व उनके मुख्यालयों (WHO, WTO, IMF, World Bank, UN) के लिए देखें: <span class="smart-link" data-wiki-id="intl_orgs">🏛️ प्रमुख अंतर्राष्ट्रीय संगठन व मुख्यालय</span>।',
+    },
+    socialCondition: [
+      '<strong>मूर्त विरासत (Tangible Heritage):</strong> ऐतिहासिक स्मारक, मंदिर, मीनार, राष्ट्रीय उद्यान (जैसे 1993 में <span class="smart-link" data-wiki-id="qutubminar">🏛️ कुतुब मीनार</span> और हुमायूँ का मकबरा)।',
+      '<strong>अमूर्त सांस्कृतिक विरासत (Intangible Heritage):</strong> परंपराएँ, नृत्य, पर्व (जैसे रामलीला 2008, कुंभ मेला 2017, दुर्गा पूजा 2021, गरबा 2023)।',
+    ],
+    dimensions: {
+      literature: 'UNESCO विश्व पुस्तक राजधानी एवं मेमोरी ऑफ द वर्ल्ड रजिस्टर (ऋग्वेद पांडुलिपि शामिल)।',
+      culture: 'भारत के प्रथम UNESCO स्थल (1983): <strong>अजंता की गुफाएँ, एलोरा की गुफाएँ, आगरा का किला और ताजमहल</strong>। 2021 में धोलावीरा (40वां) व रामप्पा मंदिर (39वां); 2023 में शांतिनिकेतन (41वां) व होयसल मंदिर (42वां); 2024 में <strong>मोइदम्स (असम, 43वां)</strong>।',
+      economy: 'विश्व विरासत स्थलों से सांस्कृतिक पर्यटन और स्थानीय हस्तशिल्प अर्थव्यवस्था को बढ़ावा मिलता है।',
+      architecture: '<span class="smart-link" data-wiki-id="qutubminar">🏛️ कुतुब मीनार (1993)</span>, लाल किला (2007), कोणार्क सूर्य मंदिर (1984), खजुराहो (1986), हंपी (1986), सांची स्तूप (1989)।',
+      geography: 'प्राकृतिक स्थल (7): काजीरंगा, मानस, केवलादेव (1985), सुंदरबन (1987), नंदा देवी व फूलों की घाटी, पश्चिमी घाट (2012), ग्रेट हिमालयन नेशनल पार्क (2014)। एकमात्र मिश्रित स्थल: <strong>कंचनजंगा राष्ट्रीय उद्यान (सिक्किम, 2016)</strong>।',
+      politics: 'भारत UNESCO का संस्थापक सदस्य (1946) है। इसके साथ ही <span class="smart-link" data-wiki-id="intl_orgs">🏛️ अन्य अंतर्राष्ट्रीय संगठनों के मुख्यालय</span> (जिनेवा, न्यूयॉर्क, वाशिंगटन डी.सी., वियना, द हेग) SSC परीक्षा में बार-बार पूछे जाते हैं।',
+    },
+    relatedLinks: ['intl_orgs', 'qutubminar', 'quwwat', 'ironpillar'],
+    examTakeaways: [
+      '<strong>UNESCO मुख्यालय:</strong> पेरिस (फ्रांस); स्थापना 16 नवंबर 1945 (लंदन में हस्ताक्षर)।',
+      '<strong>भारत के प्रथम 4 स्थल (1983):</strong> अजंता, एलोरा, आगरा किला, ताजमहल।',
+      '<strong>कुतुब मीनार व हुमायूँ का मकबरा:</strong> दोनों को वर्ष <strong>1993</strong> में UNESCO सूची में जोड़ा गया।',
+      '<strong>एकमात्र मिश्रित (Mixed) स्थल:</strong> कंचनजंगा राष्ट्रीय उद्यान (2016)। 43वां स्थल: मोइदम्स (असम, 2024)।',
+    ],
+  },
+
+  intl_orgs: {
+    id: 'intl_orgs',
+    category: 'Static GK • अंतर्राष्ट्रीय संगठन',
+    icon: '🏛️',
+    title: 'प्रमुख अंतर्राष्ट्रीय संगठन एवं उनके मुख्यालय (SSC Static GK मास्टर चार्ट)',
+    subtitle: 'UN, UNESCO, WHO, WTO, IMF, World Bank, ICJ, BRICS, SAARC, ASEAN व अन्य',
+    tags: ['SSC CGL/CHSL', 'Static GK', 'Headquarters', 'RRB NTPC'],
+    meta: {
+      date: 'प्रमुख स्थापना वर्ष: 1944–2015',
+      place: 'पेरिस, जिनेवा, न्यूयॉर्क, वाशिंगटन डी.सी., वियना, द हेग',
+      result: 'SSC परीक्षाओं में सर्वाधिक पूछे जाने वाले 15+ अंतर्राष्ट्रीय मुख्यालय एक स्थान पर।',
+    },
+    socialCondition: [
+      '<strong>जिनेवा (स्विट्ज़रलैंड) क्लस्टर:</strong> WHO (1948), WTO (1995), ILO (1919), WIPO (1967), WMO, रेड क्रॉस (ICRC), UNCTAD — इन सभी का मुख्यालय <strong>जिनेवा</strong> में है।',
+      '<strong>वाशिंगटन डी.सी. (USA) — ब्रेटन वुड्स जुड़वाँ:</strong> <strong>IMF</strong> (अंतर्राष्ट्रीय मुद्रा कोष) और <strong>World Bank</strong> (विश्व बैंक) — दोनों की स्थापना 1944 (ब्रेटन वुड्स सम्मेलन) और मुख्यालय वाशिंगटन डी.सी.।',
+    ],
+    dimensions: {
+      literature: 'UN की 6 आधिकारिक भाषाएँ: अंग्रेज़ी, फ्रेंच, स्पेनिश, रूसी, चीनी (मंदारिन) और अरबी।',
+      culture: '<span class="smart-link" data-wiki-id="unesco">🌐 UNESCO</span> (पेरिस, फ्रांस) — शिक्षा, विज्ञान व संस्कृति; OECD व FATF का मुख्यालय भी पेरिस में है।',
+      economy: 'WTO (जिनेवा, पूर्व नाम GATT 1948), ADB (एशियाई विकास बैंक — मनीला, फिलीपींस, 1966), NDB / BRICS बैंक (शंघाई, चीन, 2014), AIIB (बीजिंग, चीन)।',
+      architecture: '<strong>द हेग (नीदरलैंड):</strong> अंतर्राष्ट्रीय न्यायालय (ICJ — 15 न्यायाधीश, 9 वर्ष का कार्यकाल, पीस पैलेस) एवं OPCW।',
+      geography: '<strong>रोम (इटली):</strong> खाद्य व कृषि संगठन (FAO, 1945) और विश्व खाद्य कार्यक्रम (WFP)। <strong>वियना (ऑस्ट्रिया):</strong> IAEA (अंतर्राष्ट्रीय परमाणु ऊर्जा एजेंसी), OPEC (1960), UNIDO।',
+      politics: '<strong>न्यूयॉर्क (USA):</strong> संयुक्त राष्ट्र (UN — 24 अक्टूबर 1945), UNICEF, UNDP, UNFPA। क्षेत्रीय संगठन: <strong>SAARC</strong> (काठमांडू, 1985), <strong>ASEAN</strong> (जकार्ता, 1967), <strong>BIMSTEC</strong> (ढाका, 1997), <strong>SCO</strong> (बीजिंग, 2001), <strong>NATO</strong> (ब्रुसेल्स, 1949)।',
+    },
+    relatedLinks: ['unesco', 'qutubminar'],
+    examTakeaways: [
+      '<strong>पेरिस:</strong> UNESCO, OECD, FATF | <strong>रोम:</strong> FAO, WFP | <strong>वियना:</strong> IAEA, OPEC।',
+      '<strong>जिनेवा:</strong> WHO, WTO, ILO, WIPO | <strong>वाशिंगटन डी.सी.:</strong> IMF, World Bank।',
+      '<strong>न्यूयॉर्क:</strong> UN, UNICEF, UNDP | <strong>द हेग:</strong> ICJ (International Court of Justice)।',
+      '<strong>एशियाई मुख्यालय:</strong> SAARC (काठमांडू), ASEAN (जकार्ता), BIMSTEC (ढाका), ADB (मनीला), NDB (शंघाई)।',
+    ],
+  },
 };
 
 export const AUTO_LINK_TERMS: AutoLinkTerm[] = [
@@ -779,4 +849,6 @@ export const AUTO_LINK_TERMS: AutoLinkTerm[] = [
   { key: 'qilaraipithora', patterns: ['किला राय पिथौरा', 'लाल कोट'] },
   { key: 'alhaudal', patterns: ['आल्हा-ऊदल'] },
   { key: 'mamluk', patterns: ['ममलूक', 'गुलाम वंश'] },
+  { key: 'unesco', patterns: ['यूनेस्को', 'UNESCO', 'विश्व विरासत सूची'] },
+  { key: 'intl_orgs', patterns: ['अंतर्राष्ट्रीय संगठन', 'अंतर्राष्ट्रीय संगठनों'] },
 ];
